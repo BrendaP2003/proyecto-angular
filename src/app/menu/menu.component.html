@@ -1,36 +1,85 @@
+
 <section class="menu">
 
-  <h1>Nuestro Menú</h1>
+  <!-- Encabezado -->
+  <div class="menu-header">
 
-  <p class="menu-descripcion">
-    Descubre nuestra variedad de platillos preparados
-    con ingredientes frescos y de calidad.
-  </p>
+    <p class="menu-subtitulo">STICK'S SUSHI</p>
 
-  <div class="categorias">
+    <h1>Nuestro Menú</h1>
 
-    <a routerLink="/menu/sushi" class="categoria-card">
+    <p class="menu-descripcion">
+      Descubre nuestra variedad de platillos preparados
+      con ingredientes frescos y de calidad.
+    </p>
 
-      <h2>🍣 Sushi</h2>
-
-      <p>
-        Descubre nuestra variedad de rollos y
-        especialidades de sushi.
-      </p>
-
-    </a>
+  </div>
 
 
-    <a routerLink="/menu/comida-china" class="categoria-card">
+  <!-- Filtros -->
+  <div class="filtros">
 
-      <h2>🥢 Comida China</h2>
+    <button
+      [class.activo]="categoriaSeleccionada === 'All'"
+      (click)="seleccionarCategoria('All')">
+      All
+    </button>
 
-      <p>
-        Disfruta nuestros platillos de comida china
-        preparados al momento.
-      </p>
+    <button
+      [class.activo]="categoriaSeleccionada === 'Sushi'"
+      (click)="seleccionarCategoria('Sushi')">
+      🍣 Sushi
+    </button>
 
-    </a>
+    <button
+      [class.activo]="categoriaSeleccionada === 'Comida China'"
+      (click)="seleccionarCategoria('Comida China')">
+      🥢 Comida China
+    </button>
+
+    <button
+      [class.activo]="categoriaSeleccionada === 'Bebidas'"
+      (click)="seleccionarCategoria('Bebidas')">
+      🥤 Bebidas
+    </button>
+
+  </div>
+
+  <!-- Resultados -->
+  <div class="resultados">
+
+    <h2>
+      {{ categoriaSeleccionada === 'All'
+        ? 'Todos los platillos'
+        : categoriaSeleccionada }}
+    </h2>
+
+    <p>
+      {{ platillosFiltrados.length }} platillos encontrados
+    </p>
+
+  </div>
+
+  <!-- Tarjetas -->
+  <div class="menu-grid">
+
+    @for (platillo of platillosFiltrados; track platillo.nombre) {
+
+      <app-cardplatillo [platillo]="platillo" />
+
+    } @empty {
+
+      <div class="sin-resultados">
+
+        <h3>No encontramos platillos</h3>
+
+        <p>
+          Intenta con otro nombre o selecciona otra categoría.
+        </p>
+
+      </div>
+
+    }
 
   </div>
 

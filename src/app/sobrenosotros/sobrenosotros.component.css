@@ -1,32 +1,172 @@
+
+/* =========================================
+   SECCIÓN MISIÓN Y VISIÓN
+========================================= */
+
 .mision-vision {
   width: 100%;
-  padding: 60px 20px;
+  min-height: 450px;
+  padding: 40px 3%;
   box-sizing: border-box;
+  background: transparent;
 }
 
-.mision-vision h1 {
-  text-align: center;
-  margin-bottom: 40px;
+/* TÍTULO PRINCIPAL */
+.mision-vision-titulo {
+  color: #171717;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(38px, 4.5vw, 62px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+
+  transform: translate(110px, 180px);
 }
 
+/* PALABRA VISIÓN */
+.mision-vision-titulo span {
+  color: #d71920;
+  font-family: 'Brush Script MT', cursive;
+  font-size: 1.5em;
+  font-weight: 400;
+  margin-left: 8px;
+}
 
-/* Contenedor de las tarjetas */
+/* CONTENEDOR PRINCIPAL */
 .mision-vision-container {
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-
-  display: grid;                    /* Activa CSS Grid */
-  grid-template-columns: 1fr 1fr;  /* Crea 2 columnas iguales */
-  gap: 30px;                        /* Espacio entre las tarjetas */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 25px;
 }
 
+/* CONTENEDOR DE LAS TARJETAS */
+.mision-vision-info {
+  width: 100%;
+  min-width: 0;
 
-/* En celular */
-@media (max-width: 768px) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 15px;
+}
 
-  .mision-vision-container {
-    grid-template-columns: 1fr;     /* Una sola columna */
+/* IMAGEN DEL PLATILLO */
+.mision-vision-imagen {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.mision-vision-imagen img {
+  display: block;
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  transform: translateX(130px);
+  object-fit: contain;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .mision-vision {
+    padding: 35px 2%;
   }
 
+  .mision-vision-titulo {
+    font-size: 42px;
+    transform: translate(45px, 100px);
+  }
+
+  .mision-vision-container {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 12px;
+  }
+
+  .mision-vision-info {
+    gap: 5px;
+  }
+
+  .mision-vision-imagen img {
+    max-width: 480px;
+    transform: translateX(35px);
+  }
+}
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 768px) {
+
+  .mision-vision {
+    padding: 30px 18px;
+    min-height: auto;
+  }
+
+  .mision-vision-titulo {
+    text-align: center;
+    font-size: clamp(32px, 7vw, 42px);
+    margin-bottom: 30px;
+    transform: none;
+  }
+
+  .mision-vision-titulo span {
+    font-size: 1.3em;
+  }
+
+  .mision-vision-container {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .mision-vision-info {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mision-vision-imagen {
+    justify-content: center;
+  }
+
+  .mision-vision-imagen img {
+    width: 100%;
+    max-width: 430px;
+    transform: none;
+  }
+}
+
+/* =========================================
+   CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 480px) {
+
+  .mision-vision {
+    padding: 25px 12px;
+  }
+
+  .mision-vision-titulo {
+    font-size: 30px;
+    margin-bottom: 25px;
+  }
+
+  .mision-vision-titulo span {
+    font-size: 1.25em;
+  }
+
+  .mision-vision-info {
+    gap: 5px;
+  }
+
+  .mision-vision-imagen img {
+    max-width: 340px;
+  }
 }

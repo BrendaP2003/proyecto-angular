@@ -1,35 +1,33 @@
+
 /* =====================================================
-   TARJETA DE HISTORIA
+   SECCIÓN NUESTRA HISTORIA
    ===================================================== */
 
 .historia-card {
-
-  /* Ocupa todo el ancho disponible */
   width: 100%;
+  min-height: 520px;
 
-  /* Altura de la tarjeta */
-  min-height: 450px;
-
-  /* Coloca la imagen y el contenido uno al lado del otro */
   display: flex;
-
-  /* Dirección horizontal */
   flex-direction: row;
+  align-items: center;
+  justify-content: center;
 
-  /* Fondo blanco */
-  background-color: #ffffff;
+  gap: 50px;
 
-  /* Esquinas ligeramente redondeadas */
-  border-radius: 16px;
+  padding: 55px 2% 55px 0;
+  box-sizing: border-box;
 
-  /* Oculta cualquier parte de la imagen que sobresalga */
-  overflow: hidden;
-
-  /* Sombra suave */
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-
-  /* Espacio exterior */
-  margin: 40px 0;
+  background: transparent;
+}
+/* line divisora */
+.lineadivisora {
+  width: 65%;
+  max-width: 500px;
+  height: 7px;
+  margin-bottom: 10px;
+  background: #d71920;
+  border-radius: 50%;
+  transform: translateY(-95px) rotate(-2deg);
 }
 
 
@@ -37,168 +35,226 @@
    IMAGEN
    ===================================================== */
 
-.historia-card img {
+.historia-imagen {
+  width: 52%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: -70px;
 
-  /* La imagen ocupa la mitad de la tarjeta */
-  width: 50%;
-
-  /* La imagen ocupa toda la altura */
-  height: 450px;
-
-  /* Hace que la imagen cubra completamente su espacio */
-  object-fit: cover;
-
-  /* Evita que la imagen se reduzca */
   flex-shrink: 0;
 }
 
+.historia-imagen img {
+  display: block;
+  width: 100%;
+  max-height: 500px;
+  height: auto;
+
+  object-fit: contain;
+  object-position: center;
+}
+
 
 /* =====================================================
-   CONTENIDO
+   INFORMACIÓN
    ===================================================== */
 
 .historia-info {
+  flex: 1;
 
-  /* El contenido ocupa la otra mitad */
-  width: 50%;
-
-  /* Espacio interno */
-  padding: 50px;
-
-  /* Incluye el padding dentro del ancho */
-  box-sizing: border-box;
-
-  /* Utilizamos flexbox */
   display: flex;
-
-  /* Coloca título y párrafo verticalmente */
   flex-direction: column;
 
-  /* Centra verticalmente el contenido */
   justify-content: center;
+  align-items: flex-start;
 
-  /* Centra horizontalmente */
-  align-items: center;
+  padding: 25px 10px;
 
-  /* Texto centrado */
-  text-align: center;
+  box-sizing: border-box;
 }
 
 
 /* =====================================================
-   TÍTULO
+   TÍTULO CON DOS TIPOGRAFÍAS
+   ===================================================== */
+.historia-titulo {
+  color: #171717;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(38px, 4.5vw, 62px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  transform: translateY(-90px);
+}
+
+.historia-titulo span {
+  color: #d71920;
+  font-family: 'Brush Script MT', cursive;
+  font-size: 1.45em;
+  font-weight: 400;
+  margin-left: 8px;
+}
+
+/* =====================================================
+   BROCHAZO DECORATIVO
    ===================================================== */
 
-.historia-info h2 {
+.titulo-underline {
+  width: 180px;
+  height: 9px;
 
-  /* Quita el margen superior */
-  margin-top: 0;
+  margin-top: 15px;
+  margin-bottom: 30px;
 
-  /* Espacio debajo del título */
-  margin-bottom: 20px;
+  background: #d71920;
 
-  /* Tamaño del título */
-  font-size: 36px;
+  border-radius: 50% 10% 45% 15%;
 
-  /* Grosor del título */
-  font-weight: 600;
+  transform: rotate(-2deg);
 
-  /* Color */
-  color: #222222;
+  clip-path: polygon(
+    0 35%,
+    15% 15%,
+    32% 30%,
+    50% 5%,
+    68% 28%,
+    85% 12%,
+    100% 30%,
+    94% 75%,
+    75% 65%,
+    55% 90%,
+    32% 70%,
+    12% 95%,
+    0 70%
+  );
 }
 
 
 /* =====================================================
-   PÁRRAFO
+   TEXTO
    ===================================================== */
 
 .historia-info p {
+  max-width: 550px;
 
-  /* Quita márgenes innecesarios */
   margin: 0;
 
-  /* Limita el ancho para facilitar la lectura */
-  max-width: 500px;
+  color: #444444;
 
-  /* Tamaño del texto */
   font-size: 17px;
+  font-weight: 400;
 
-  /* Espacio entre líneas */
-  line-height: 1.8;
+  line-height: 1.9;
 
-  /* Color del texto */
-  color: #555555;
+  text-align: left;
+  transform: translateY(-30px);
 }
 
 
 /* =====================================================
-   EFECTO AL PASAR EL MOUSE
+   TABLET
    ===================================================== */
 
-.historia-card {
+@media (max-width: 1000px) {
 
-  /* Hace que el movimiento sea suave */
-  transition: transform 0.3s ease,
-              box-shadow 0.3s ease;
-}
+  .historia-card {
+    gap: 25px;
+    padding: 40px 3%;
+  }
 
+  .historia-imagen {
+    width: 48%;
+  }
 
-.historia-card:hover {
+  .historia-titulo {
+    font-size: 42px;
+  }
 
-  /* La tarjeta sube ligeramente */
-  transform: translateY(-5px);
-
-  /* La sombra aumenta */
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  .historia-info p {
+    font-size: 16px;
+  }
 }
 
 
 /* =====================================================
-   RESPONSIVE
+   MÓVIL
    ===================================================== */
 
 @media (max-width: 768px) {
 
   .historia-card {
-
-    /* En celular cambia a formato vertical */
     flex-direction: column;
 
-    /* Altura automática */
     min-height: auto;
+
+    gap: 15px;
+
+    padding: 30px 20px;
   }
 
-
-  .historia-card img {
-
-    /* La imagen ocupa todo el ancho */
+  .historia-imagen {
     width: 100%;
-
-    /* Altura de la imagen en celular */
-    height: 300px;
+    margin-left: 0;
   }
 
+  .historia-imagen img {
+    width: 100%;
+    max-height: 380px;
+  }
 
   .historia-info {
-
-    /* El contenido ocupa todo el ancho */
     width: 100%;
 
-    /* Reducimos el espacio interno */
-    padding: 35px 25px;
+    padding: 20px 10px;
+
+    align-items: center;
+    text-align: center;
   }
 
+  .historia-titulo {
+    font-size: 42px;
+    text-align: center;
 
-  .historia-info h2 {
-
-    /* Título más pequeño en celular */
-    font-size: 28px;
+    transform: translateY(-10px);
   }
 
+  .historia-titulo span {
+    margin-left: 5px;
+  }
+
+  .titulo-underline {
+    width: 150px;
+    margin: 15px auto 25px;
+  }
 
   .historia-info p {
-
-    /* Texto un poco más pequeño */
     font-size: 16px;
+    line-height: 1.8;
+    text-align: center;
+  }
+}
+
+
+/* =====================================================
+   CELULARES PEQUEÑOS
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+  .historia-card {
+    padding: 25px 15px;
+  }
+
+  .historia-imagen img {
+    max-height: 300px;
+  }
+
+  .historia-titulo {
+    font-size: 35px;
+  }
+
+  .historia-info p {
+    font-size: 15px;
   }
 }

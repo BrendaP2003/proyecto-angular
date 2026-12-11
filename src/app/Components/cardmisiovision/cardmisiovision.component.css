@@ -1,202 +1,123 @@
-/* =====================================================
-   TARJETA MISIÓN / VISIÓN
-   ===================================================== */
 
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* TARJETA */
 .mision-vision-card {
-
-  /* Ocupa todo el ancho disponible */
   width: 100%;
+  height: 100%;
 
-  /* Altura mínima */
-  min-height: 320px;
-
-  /* Fondo de la tarjeta */
-  background-color: #faf9f6;
-
-  /* Borde */
-  border: 1px solid #e8e5df;
-
-  /* Esquinas redondeadas */
-  border-radius: 16px;
-
-  /* Incluye el borde dentro del ancho */
-  box-sizing: border-box;
-
-  /* Oculta cualquier elemento que sobresalga */
-  overflow: hidden;
-
-  /* Sombra suave */
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
-
-  /* Animación */
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-
-/* =====================================================
-   EFECTO AL PASAR EL MOUSE
-   ===================================================== */
-
-.mision-vision-card:hover {
-
-  /* Mueve la tarjeta ligeramente hacia arriba */
-  transform: translateY(-6px);
-
-  /* Hace más visible la sombra */
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
-}
-
-
-/* =====================================================
-   CONTENIDO
-   ===================================================== */
-
-.mision-vision-info {
-
-  /* Ocupa todo el ancho */
-  width: 100%;
-
-  /* Espacio interno */
-  padding: 50px 45px;
-
-  /* Incluye padding dentro del ancho */
-  box-sizing: border-box;
-
-  /* Flexbox */
   display: flex;
-
-  /* Elementos uno debajo del otro */
-  flex-direction: column;
-
-  /* Centra los elementos horizontalmente */
+  justify-content: center;
   align-items: center;
 
-  /* Centra el contenido verticalmente */
-  justify-content: center;
+  box-sizing: border-box;
+}
 
-  /* Texto centrado */
+/* INFORMACIÓN */
+.mision-vision-info {
+  width: 100%;
+  min-width: 0;
+  transform: translateX(60px);
+}
+
+.info-card {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  transform: translateY(10px);
+
+  padding: 15px 10px;
+  box-sizing: border-box;
+}
+
+/* TÍTULO MISIÓN / VISIÓN */
+.info-card h2 {
+  margin: 0;
+
+  color: #D71920;
+  font-family: 'Brush Script MT', cursive;
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 400;
+
   text-align: center;
 }
 
+/* TEXTO */
+.info-card p {
+  width: 100%;
+  max-width: 300px;
 
-/* =====================================================
-   SUBTÍTULO
-   ===================================================== */
+  margin: 15px 0 0;
 
-.mision-vision-subtitulo {
+  color: #444444;
+  font-family: 'Times New Roman', serif;
+  font-size: 15px;
 
-  /* Tamaño pequeño */
-  font-size: 12px;
-
-  /* Espacio entre letras */
-  letter-spacing: 3px;
-
-  /* Grosor */
-  font-weight: 600;
-
-  /* Color */
-  color: #8b6f47;
-
-  /* Espacio debajo */
-  margin-bottom: 12px;
+  line-height: 1.7;
+  text-align: center;
 }
 
-
-/* =====================================================
-   TÍTULO
-   ===================================================== */
-
-.mision-vision-info h2 {
-
-  /* Quita márgenes */
-  margin: 0;
-
-  /* Tamaño del título */
-  font-size: 36px;
-
-  /* Grosor */
-  font-weight: 600;
-
-  /* Color */
-  color: #222222;
-}
-
-
-/* =====================================================
-   LÍNEA DECORATIVA
-   ===================================================== */
-
-.mision-vision-linea {
-
-  /* Ancho de la línea */
-  width: 50px;
-
-  /* Altura */
-  height: 3px;
-
-  /* Color */
-  background-color: #8b6f47;
-
-  /* Espacio arriba y abajo */
-  margin: 20px 0 25px;
-}
-
-
-/* =====================================================
-   TEXTO
-   ===================================================== */
-
-.mision-vision-info p {
-
-  /* Quita márgenes */
-  margin: 0;
-
-  /* Ancho máximo para facilitar la lectura */
-  max-width: 500px;
-
-  /* Tamaño de letra */
-  font-size: 17px;
-
-  /* Espacio entre líneas */
-  line-height: 1.8;
-
-  /* Color */
-  color: #555555;
-}
-
-
-/* =====================================================
-   RESPONSIVE
-   ===================================================== */
-
-@media (max-width: 768px) {
-
-  .mision-vision-card {
-
-    /* Altura automática */
-    min-height: auto;
-  }
-
-
+/* TABLET */
+@media (max-width: 1024px) {
   .mision-vision-info {
-
-    /* Menos espacio en celular */
-    padding: 40px 25px;
+    transform: translateX(20px);
   }
 
+  .info-card {
+    padding: 12px 5px;
+  }
 
-  .mision-vision-info h2 {
+  .info-card h2 {
+    font-size: 34px;
+  }
 
-    /* Título más pequeño */
+  .info-card p {
+    font-size: 14px;
+  }
+}
+
+/* CELULAR */
+@media (max-width: 768px) {
+  .mision-vision-info {
+    transform: translateX(0);
+  }
+
+  .info-card {
+    padding: 10px 5px;
+    transform: translateY(0);
+  }
+
+  .info-card h2 {
     font-size: 30px;
   }
 
+  .info-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 260px;
+  }
+}
 
-  .mision-vision-info p {
+/* CELULARES PEQUEÑOS */
+@media (max-width: 480px) {
+  .info-card {
+    padding: 8px 3px;
+  }
 
-    /* Texto ligeramente más pequeño */
-    font-size: 16px;
+  .info-card h2 {
+    font-size: 26px;
+  }
+
+  .info-card p {
+    font-size: 12px;
+    line-height: 1.5;
   }
 }

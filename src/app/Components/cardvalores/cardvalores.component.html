@@ -1,30 +1,48 @@
+
 <article class="valores-card">
 
-  <div class="valores-info">
+  <!-- ENCABEZADO -->
+  <div class="valores-encabezado">
 
-    <span class="valores-subtitulo">
-      LO QUE NOS REPRESENTA
-    </span>
+    <div class="valores-titulo-fondo">
+      <h2>
+        {{ tituloPartes().antes }}
+        <span>{{ tituloPartes().destacada }}</span>
+      </h2>
+    </div>
 
-    <h2>{{ titulo() }}</h2>
-
-    <div class="linea"></div>
-
-    <ul>
-      @for (valor of valores(); track valor) {
-        <li>{{ valor }}</li>
-      }
-    </ul>
+    <div class="valores-subtitulo">
+      <span></span>
+      {{ subtitulo() }}
+      <span></span>
+    </div>
 
   </div>
 
+  <!-- VALORES -->
+  <div class="valores-lista">
 
-  <div class="valores-imagen">
+    @for (valor of valores(); track valor.nombre) {
 
-    <img
-      src="/access/valores.jpg"
-      alt="Nuestros valores"
-    >
+      <div class="valor-item">
+
+        <!-- IMAGEN DEL ICONO -->
+        <div class="valor-icono">
+          <img
+            [src]="valor.imagen"
+            [alt]="'Icono de ' + valor.nombre"
+          >
+        </div>
+
+        <!-- NOMBRE -->
+        <h3>{{ valor.nombre }}</h3>
+
+        <!-- DESCRIPCIÓN -->
+        <p>{{ valor.descripcion }}</p>
+
+      </div>
+
+    }
 
   </div>
 

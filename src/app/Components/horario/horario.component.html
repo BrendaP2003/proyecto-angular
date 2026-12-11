@@ -1,0 +1,59 @@
+
+<section class="horario-card">
+
+  <div class="reloj">
+
+    <svg
+      viewBox="0 0 100 100"
+      class="reloj-icono"
+      aria-label="Reloj">
+
+      <circle
+        cx="50"
+        cy="50"
+        r="42"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="6"/>
+
+      <line
+        x1="50"
+        y1="50"
+        x2="50"
+        y2="25"
+        stroke="currentColor"
+        stroke-width="6"
+        stroke-linecap="round"/>
+
+      <line
+        x1="50"
+        y1="50"
+        x2="69"
+        y2="64"
+        stroke="currentColor"
+        stroke-width="6"
+        stroke-linecap="round"/>
+
+      <circle
+        cx="50"
+        cy="50"
+        r="4"
+        fill="currentColor"/>
+
+    </svg>
+
+  </div>
+
+  <div class="separador"></div>
+
+  <div class="horario-info">
+
+    <h2>{{ titulo() }}</h2>
+
+    <h3>{{ dias() }}</h3>
+
+    <p>{{ horario() }}</p>
+
+  </div>
+
+</section>

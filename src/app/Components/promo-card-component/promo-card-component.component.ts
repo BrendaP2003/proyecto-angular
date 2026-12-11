@@ -12,8 +12,6 @@ export class PromoCardComponentComponent {
 
   texto = input.required<string>();
 
-  imagen = input.required<string>();
-
   textoBoton = input<string>('Conocer más');
 
 

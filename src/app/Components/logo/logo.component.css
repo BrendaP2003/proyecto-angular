@@ -1,0 +1,58 @@
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.logo-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+
+.logo-imagen {
+  display: block;
+  width: 90%;
+  max-width: none;
+  height: auto;
+  object-fit: contain;
+}
+.logo-linea {
+  width: 65%;
+  max-width: 400px;
+  height: 7px;
+  margin-top: 5px;
+  background: #d71920;
+  border-radius: 50%;
+  transform: rotate(-3deg);
+}
+
+.logo-eslogan {
+  margin-top: 5px;
+  color: #080808;
+  font-size: clamp(25px, 3vw, 43px);
+  font-style: italic;
+  font-weight: 500;
+  font-family: cursive;
+}
+
+@media (max-width: 768px) {
+  .logo-container {
+    padding: 10px;
+  }
+
+  .logo-imagen {
+    max-height: 260px;
+  }
+
+  .logo-eslogan {
+    margin-top: 12px;
+    font-size: 27px;
+  }
+}

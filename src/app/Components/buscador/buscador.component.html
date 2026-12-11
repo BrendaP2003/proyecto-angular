@@ -1,0 +1,11 @@
+<div class="buscador">
+   <input
+    type="text"
+    placeholder="Buscar platillos..."
+    [ngModel]="buscadorService.terminoBusqueda()"
+    (ngModelChange)="buscadorService.actualizarBusqueda($event)"
+    (keyup.enter)="buscar()"
+  />
+
+
+</div>

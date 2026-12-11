@@ -215,6 +215,33 @@ export class PlatilloService {
     )
   }));
 
+ }
+
+ // ==========================================
+// OBTENER TODAS LAS CATEGORÍAS
+// ==========================================
+
+obtenerTodasLasCategorias(): CategoriaPlatillos[] {
+
+  // Obtener todas las categorías sin repetir
+  const categorias = [
+    ...new Set(
+      this.platillos.map(
+        platillo => platillo.categoria
+      )
+    )
+  ];
+
+  // Agrupar los platillos
+  return categorias.map(categoria => ({
+
+    nombre: categoria,
+
+    platillos: this.platillos.filter(
+      platillo => platillo.categoria === categoria
+    )
+
+  }));
 }
 
 }

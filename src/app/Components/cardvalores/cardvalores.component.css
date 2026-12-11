@@ -1,303 +1,264 @@
-/* =====================================================
-   TARJETA DE VALORES
-   ===================================================== */
 
-.valores-card {
-
-  /* Ocupa todo el ancho disponible */
+:host {
+  display: block;
   width: 100%;
-
-  /* Altura mínima de la tarjeta */
-  min-height: 500px;
-
-  /* Coloca información e imagen horizontalmente */
-  display: flex;
-
-  /* Dirección horizontal */
-  flex-direction: row;
-
-  /* Fondo blanco */
-  background-color: #ffffff;
-
-  /* Oculta lo que salga de la tarjeta */
-  overflow: hidden;
-
-  /* Sombra */
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.10);
-
-  /* Margen superior e inferior */
-  margin: 50px 0;
-
-  /* Animación */
-  transition: transform 0.3s ease,
-              box-shadow 0.3s ease;
 }
 
-
-/* =====================================================
-   EFECTO DE LA TARJETA
-   ===================================================== */
-
-.valores-card:hover {
-
-  /* La tarjeta sube ligeramente */
-  transform: translateY(-5px);
-
-  /* Aumenta la sombra */
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
-}
-
-
-/* =====================================================
-   INFORMACIÓN
-   ===================================================== */
-
-.valores-info {
-
-  /* Ocupa la mitad de la tarjeta */
-  width: 50%;
-
-  /* Espacio interno */
-  padding: 60px;
-
-  /* El padding queda incluido dentro del ancho */
+/* CONTENEDOR PRINCIPAL */
+.valores-card {
+  width: 100%;
+  padding: 35px 3% 45px;
   box-sizing: border-box;
+  background: transparent;
+}
 
-  /* Flexbox */
+/* ENCABEZADO */
+.valores-encabezado {
   display: flex;
-
-  /* Elementos uno debajo del otro */
   flex-direction: column;
+  align-items: center;
+  margin-bottom: 25px;
+}
 
-  /* Centra verticalmente */
+/* FONDO CON IMAGEN DE BROCHAZO */
+.valores-titulo-fondo {
+  width: min(600px, 65%);
+   min-height: clamp(90px, 13vw, 180px);
+
+  display: flex;
+  align-items: center;
   justify-content: center;
 
-  /* Alinea a la izquierda */
-  align-items: flex-start;
-
-  /* Fondo ligeramente cálido */
-  background-color: #faf9f6;
+  background-image: url('/access/mancha-pintura-roja.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
 }
 
+.valores-titulo-fondo h2 {
+  color: white;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(36px, 4.5vw, 55px);
+  font-weight: 700;
+  margin: 0;
+  text-align: center;
+  line-height: 1.2;
+}
 
-/* =====================================================
-   SUBTÍTULO
-   ===================================================== */
+.valores-titulo-fondo h2 span {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 1.25em;
+  font-weight: 400;
+  margin-left: 8px;
+}
 
+/* SUBTÍTULO */
 .valores-subtitulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
 
-  /* Tamaño pequeño */
-  font-size: 13px;
+  margin-top: 8px;
 
-  /* Espacio entre letras */
-  letter-spacing: 3px;
-
-  /* Grosor */
-  font-weight: 600;
-
-  /* Color */
-  color: #0202ed;
-
-  /* Espacio inferior */
-  margin-bottom: 15px;
+  color: #171717;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(13px, 1.5vw, 17px);
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-align: center;
 }
 
-
-/* =====================================================
-   TÍTULO
-   ===================================================== */
-
-.valores-info h2 {
-
-  /* Quita márgenes predeterminados */
-  margin: 0;
-
-  /* Tamaño del título */
-  font-size: 38px;
-
-  /* Grosor */
-  font-weight: 600;
-
-  /* Color */
-  color: #222222;
+.valores-subtitulo span {
+  display: block;
+  width: 120px;
+  height: 1px;
+  background: #d71920;
 }
 
-
-/* =====================================================
-   LÍNEA DECORATIVA
-   ===================================================== */
-
-.linea {
-
-  /* Ancho de la línea */
-  width: 55px;
-
-  /* Altura */
-  height: 3px;
-
-  /* Color */
-  background-color: #1e00e4;
-
-  /* Espacio arriba y abajo */
-  margin: 20px 0 25px;
-}
-
-
-/* =====================================================
-   LISTA
-   ===================================================== */
-
-.valores-info ul {
-
-  /* Quita el margen predeterminado */
-  margin: 0;
-
-  /* Quita el padding predeterminado */
-  padding: 0;
-
-  /* Quita las viñetas originales */
-  list-style: none;
-
-  /* Ancho completo */
-  width: 100%;
-}
-
-
-/* =====================================================
-   CADA VALOR
-   ===================================================== */
-
-.valores-info li {
-
-  /* Espacio interno */
-  padding: 12px 0;
-
-  /* Línea debajo de cada valor */
-  border-bottom: 1px solid #e5e5e5;
-
-  /* Tamaño del texto */
-  font-size: 17px;
-
-  /* Color */
-  color: #000000;
-
-  /* Animación */
-  transition: padding-left 0.3s ease;
-}
-
-
-/* =====================================================
-   ICONO ANTES DE CADA VALOR
-   ===================================================== */
-
-.valores-info li::before {
-
-  /* Símbolo decorativo */
-  content: "✦";
-
-  /* Espacio después del símbolo */
-  margin-right: 12px;
-
-  /* Color */
-  color: #2900ce;
-}
-
-
-/* =====================================================
-   EFECTO AL PASAR EL MOUSE
-   ===================================================== */
-
-.valores-info li:hover {
-
-  /* Mueve ligeramente el texto hacia la derecha */
-  padding-left: 8px;
-}
-
-
-/* =====================================================
-   IMAGEN
-   ===================================================== */
-
-.valores-imagen {
-
-  /* Ocupa la otra mitad */
-  width: 50%;
-
-  /* Evita que se reduzca */
-  flex-shrink: 0;
-
-  /* Oculta cualquier parte que sobresalga */
-  overflow: hidden;
-}
-
-
-/* =====================================================
-   IMAGEN INTERNA
-   ===================================================== */
-
-.valores-imagen img {
-
-  /* Ocupa todo el ancho */
+/* DISTRIBUCIÓN DE LOS VALORES */
+.valores-lista {
   width: 100%;
 
-  /* Ocupa toda la altura */
-  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
 
-  /* La imagen llena completamente su espacio */
-  object-fit: cover;
+  margin-top: 25px;
+}
 
-  /* Animación */
-  transition: transform 0.6s ease;
+/* CADA VALOR */
+.valor-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  padding: 0 15px;
+  box-sizing: border-box;
+
+  position: relative;
+}
+
+/* LÍNEAS DIVISORIAS */
+.valor-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+
+  right: 0;
+  top: 12px;
+
+  height: 190px;
+  width: 1px;
+
+  background: #d71920;
 }
 
 
-/* =====================================================
-   ZOOM DE LA IMAGEN
-   ===================================================== */
+/* IMAGEN DEL ICONO */
+.valor-icono img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+}
 
-.valores-card:hover .valores-imagen img {
+/* NOMBRE DEL VALOR */
+.valor-item h3 {
+  color: #171717;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(15px, 1.5vw, 20px);
+  font-weight: 700;
 
-  /* Hace un pequeño zoom */
-  transform: scale(1.05);
+  margin: 12px 0 8px;
 }
 
 
-/* =====================================================
-   RESPONSIVE
-   ===================================================== */
+/* DESCRIPCIÓN */
+.valor-item p {
+  color: #444444;
+  font-family: 'Times New Roman', serif;
+  font-size: 14px;
+  line-height: 1.45;
 
+  margin: 0;
+  max-width: 190px;
+}
+
+/* TABLETS */
 @media (max-width: 768px) {
 
+     .valores-titulo-fondo {
+    width: 95%;
+    min-height: 110px;
+    padding: 15px 25px;
+  }
+
+  .valores-titulo-fondo h2 {
+    font-size: clamp(25px, 3.5vw, 35px);
+  }
+
+  .valores-titulo-fondo h2 span {
+    font-size: 1.2em;
+  }
   .valores-card {
-
-    /* Cambia a formato vertical */
-    flex-direction: column;
+    padding: 30px 2%;
   }
 
 
-  .valores-info {
+  .valores-lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 35px;
+  }
 
-    /* Ocupa todo el ancho */
+  .valor-item:nth-child(3)::after {
+    display: none;
+  }
+
+  .valor-item:not(:last-child)::after {
+    height: 180px;
+  }
+}
+
+/* MÓVILES */
+@media (max-width: 600px) {
+
+
+ 
+  .valores-titulo-fondo {
     width: 100%;
-
-    /* Reduce el espacio interno */
-    padding: 40px 25px;
+    min-height: 95px;
+    padding: 12px 20px;
   }
 
-
-  .valores-imagen {
-
-    /* Ocupa todo el ancho */
-    width: 100%;
-
-    /* Altura de la imagen */
-    height: 300px;
+  .valores-titulo-fondo h2 {
+    font-size: 22px;
   }
 
+  .valores-titulo-fondo h2 span {
+    font-size: 1.15em;
+  }
+  .valores-card {
+    padding: 25px 15px;
+  }
 
-  .valores-info h2 {
+  .valores-subtitulo {
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
 
-    /* Título más pequeño */
-    font-size: 30px;
+  .valores-subtitulo span {
+    width: 35px;
+  }
+
+  .valores-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 30px;
+    margin-top: 25px;
+  }
+
+  .valor-item {
+    padding: 0 10px;
+  }
+
+  .valor-item:nth-child(3)::after {
+    display: block;
+  }
+
+  .valor-item:nth-child(even)::after {
+    display: none;
+  }
+
+  .valor-item:not(:last-child)::after {
+    height: 170px;
+  }
+
+  .valor-icono {
+    width: 85px;
+    height: 85px;
+  }
+
+  .valor-item h3 {
+    font-size: 16px;
+  }
+
+  .valor-item p {
+    font-size: 13px;
+  }
+}
+
+/* MÓVILES PEQUEÑOS */
+@media (max-width: 380px) {
+
+  .valores-lista {
+    grid-template-columns: 1fr;
+  }
+
+  .valor-item::after {
+    display: none !important;
+  }
+
+  .valor-item {
+    padding-bottom: 20px;
   }
 }
