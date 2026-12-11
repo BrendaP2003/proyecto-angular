@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-contact-form',
@@ -9,4 +9,21 @@ import { Component } from '@angular/core';
 })
 export class ContactFormComponent {
 
+  titulo = input.required<string>();
+subtitulo = input.required<string>();
+
+nombreLabel = input.required<string>();
+nombrePlaceholder = input.required<string>();
+
+emailLabel = input.required<string>();
+emailPlaceholder = input.required<string>();
+
+telefonoLabel = input.required<string>();
+telefonoPlaceholder = input.required<string>();
+
+mensajeLabel = input.required<string>();
+mensajePlaceholder = input.required<string>();
+
+privacidadTexto = input.required<string>();
+botonTexto = input.required<string>();
 }

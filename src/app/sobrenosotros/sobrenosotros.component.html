@@ -3,42 +3,81 @@
 
   <app-cardinfhistoria
     titulo="Nuestra Historia"
-    imagen="/access/restaurante3.webp"
-    texto="Aquí irá el texto de nuestra historia."
+    palabraClave="Historia"
+    imagen="/access/platillo1sobre.png"
+    texto="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
   ></app-cardinfhistoria>
 
 </section>
 
 
 <section class="valores">
-    <app-cardvalores
-    titulo="Nuestros Valores"
-    imagen="/access/valores.jpg"
-    [valores]="[
-        'Responsabilidad',
-        'Honestidad',
-        'Respeto',
-        'Trabajo en equipo',
-        'Compromiso'
-    ]"
-    ></app-cardvalores>
- 
+
+ <app-cardvalores
+  titulo="Nuestros Valores"
+  subtitulo="LO QUE NOS REPRESENTA"
+  [valores]="[
+    {
+      nombre: 'Responsabilidad',
+      descripcion: 'Actuamos con responsabilidad en cada una de nuestras decisiones y acciones.',
+      imagen: '/access/Responsabilidad.png'
+    },
+    {
+      nombre: 'Honestidad',
+      descripcion: 'Nos conducimos con transparencia y confianza.',
+      imagen: '/access/Honestidad2.png'
+    },
+    {
+      nombre: 'Respeto',
+      descripcion: 'Valoramos a nuestros clientes, colaboradores y a cada persona.',
+      imagen: '/access/Respeto.png'
+    },
+    {
+      nombre: 'Trabajo en equipo',
+      descripcion: 'Colaboramos para alcanzar objetivos y ofrecer lo mejor.',
+      imagen: '/access/Respeto.png'
+    },
+    {
+      nombre: 'Compromiso',
+      descripcion: 'Nos esforzamos por brindar calidad y una experiencia excepcional.',
+      imagen: '/access/compromiso2.png'
+    }
+  ]"
+></app-cardvalores> 
+
 </section>
+
 <section class="mision-vision">
 
-  <h1>Misión y Visión</h1>
+  <h1 class="mision-vision-titulo">
+  Misión y <span>Visión</span>
+</h1>
 
   <div class="mision-vision-container">
 
-    <app-cardmisiovision
-      titulo="Misión"
-      texto="Brindar productos y servicios de calidad, buscando satisfacer las necesidades de nuestros clientes."
-    ></app-cardmisiovision>
+    <!-- INFORMACIÓN -->
+    <div class="mision-vision-info">
 
-    <app-cardmisiovision
-      titulo="Visión"
-      texto="Ser una empresa reconocida por la calidad de nuestros productos y el compromiso con nuestros clientes."
-    ></app-cardmisiovision>
+      <app-cardmisiovision
+        titulo="Misión"
+        texto="Brindar productos y servicios de calidad, buscando satisfacer las necesidades de nuestros clientes.">
+      </app-cardmisiovision>
+
+      <app-cardmisiovision
+        titulo="Visión"
+        texto="Ser una empresa reconocida por la calidad de nuestros productos y el compromiso con nuestros clientes.">
+      </app-cardmisiovision>
+
+    </div>
+
+    <!-- IMAGEN DEL PLATILLO -->
+    <div class="mision-vision-imagen">
+
+      <img
+        src="/access/platillo2sobre.png"
+        alt="Platillo de sushi">
+
+    </div>
 
   </div>
 

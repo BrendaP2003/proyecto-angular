@@ -1,12 +1,109 @@
-.results {
-  display: grid;
-  column-gap: 14px;
-  row-gap: 14px;
-  grid-template-columns: repeat(auto-fill, minmax(400px, 400px));
-  margin-top: 10px;
-  justify-content: space-around;
+
+:host {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 82px);
+  height: calc(100dvh - 82px);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
 }
 
+.home-container {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  /* overflow: hidden; */
+  /* background-image: url('/access/fondo.jpg'); */
+  background-repeat: repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  /* background-color: #fffdf9; */
+}
+
+/* Contenido de Home */
+.home-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 25px 45px;
+}
+
+/* Distribución principal */
+.home-principal {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 10px 40px;
+  width: 100%;
+  min-height: 430px;
+}
+
+/* Logo */
+.home-logo {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Horario y promociones */
+.home-derecho {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  padding-top: 15px;
+  transform: translateY(-65px);
+}
+
+/* Imagen del platillo */
+.home-imagen-comida {
+  grid-column: 1 / 3;
+  grid-row: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: -45px;
+  overflow: visible;
+  transform: translateX(-170px);
+}
+
+.home-imagen-comida img {
+  display: block;
+  width: 115%;
+  max-width: 1200px;
+  height: 340px;
+  object-fit: contain;
+  object-position: center;
+  transform: scale(1.12);
+}
+
+/* Resultados */
+.results {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+
+/* Campo de búsqueda */
 input[type="text"] {
   border: solid 1px var(--primary-color);
   padding: 10px;
@@ -17,18 +114,109 @@ input[type="text"] {
   width: 30%;
 }
 
+/* Botones */
 button {
   padding: 10px;
   border: solid 1px var(--primary-color);
   background: var(--primary-color);
   color: white;
-  border-radius: 8px
-  
+  border-radius: 8px;
+  cursor: pointer;
 }
 
-@media (min-width: 500px) and (max-width: 768px) {
-  .results {
-    grid-template-columns: repeat(2, 1fr);
+/* Tablets */
+@media (max-width: 1000px) {
+  :host {
+    height: auto;
+    min-height: calc(100vh - 82px);
+    overflow: visible;
+  }
+
+  .home-container {
+    height: auto;
+    min-height: calc(100vh - 82px);
+    overflow: hidden;
+  }
+  
+  .home-content {
+    padding: 25px 30px;
+  }
+
+  .home-principal {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 10px 25px;
+  }
+
+  .home-derecho {
+    transform: translateY(-20px);
+  }
+
+  .home-imagen-comida {
+    margin-top: -35px;
+    transform: translateX(-20px);
+  }
+
+  .home-imagen-comida img {
+    width: 100%;
+    max-width: 100%;
+    height: 280px;
+    transform: none;
+  }
+}
+
+/* Celulares y tablets pequeñas */
+@media (max-width: 768px) {
+    :host {
+    height: auto;
+    min-height: calc(100vh - 82px);
+    overflow: visible;
+  }
+
+  .home-container {
+    height: auto;
+    min-height: calc(100vh - 82px);
+    overflow: hidden;
+  }
+  
+  
+  .home-content {
+    padding: 20px;
+  }
+
+  .home-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: auto;
+  }
+
+  .home-logo {
+    width: 100%;
+  }
+
+  .home-derecho {
+    width: 100%;
+    gap: 15px;
+    transform: none;
+    padding-top: 0;
+    align-items: center;
+  }
+
+  .home-imagen-comida {
+    width: 100%;
+    margin-top: -15px;
+    transform: none;
+    overflow: hidden;
+  }
+
+  .home-imagen-comida img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    transform: none;
   }
 
   input[type="text"] {
@@ -36,15 +224,32 @@ button {
   }
 }
 
+/* Celulares */
 @media (max-width: 499px) {
-  .results {
-    grid-template-columns: 1fr;
+  .home-content {
+    padding: 15px;
+  }
+
+  .home-principal {
+    gap: 18px;
+  }
+
+  .home-derecho {
+    gap: 12px;
+  }
+
+  .home-imagen-comida {
+    margin-top: -10px;
+  }
+
+  .home-imagen-comida img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+  }
+
+  input[type="text"] {
+    width: 100%;
   }
 }
-.results {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap:0;
-}
-

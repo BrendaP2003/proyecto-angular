@@ -1,34 +1,44 @@
-<!-- <h2>home works!</h2> -->
-<!-- <section>
-  <form>
-    <input type="text" placeholder="Filter by city" />
+<div class="home-container">
 
-    <button class="primary" type="button">
-      Search
-    </button>
-  </form>
-</section> -->
-
-<section class="franquicias">
-
-<app-promo-card-component
-  titulo="PROMOSION SUSHIS"
-  imagen='/access/Group1.svg' 
-  texto="Únete a nuestra historia de crecimiento. Conoce nuestros distintos modelos de franquicia, contáctanos y descubre el proyecto de inversión ideal para ti."
-  textoBoton="Conoce nuestras franquicias">
-</app-promo-card-component>
-
-</section>
-
-<section class="results">
-  @for (restaurante of restaurantes; track restaurante.nombre; let i = $index) {
-
-  <app-card
   
-    [restaurante] = "restaurante"
-    [invertida]="i % 2 === 1">
-  </app-card>
 
-}
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="home-content">
 
-</section>
+    <section class="home-principal">
+
+      <!-- LOGO Y ESLOGAN -->
+      <div class="home-logo">
+        <app-logo
+          imagen="/access/logov1.1 - copia.png"
+          eslogan="Sabor que te hace volver">
+        </app-logo>
+      </div>
+      <div class="home-imagen-comida">
+  <img
+    src="/access/platillosinfondo.png"
+    alt="Platillo de sushi">
+</div>
+
+      <!-- HORARIO Y PROMOCIONES -->
+      <div class="home-derecho">
+
+        <app-horario
+          tiulo="HORARIO DE ATENCIÓN"
+          dias="Lunes a Domingo"
+          horario="de 12:00 p.m. a 10:00 p.m.">
+        </app-horario>
+
+        <app-promo-card-component
+          titulo="PROMOCIONES SUSHIS"
+          texto="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. "
+          textoBoton="Conoce nuestros platillos">
+        </app-promo-card-component>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

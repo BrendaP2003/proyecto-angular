@@ -1,4 +1,48 @@
-/* You can add global styles to this file, and also import other style files */
+
+/* =====================================
+   CONFIGURACIÓN GLOBAL
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body {
+  overflow-x: hidden;
+  
+}
+
+/* Contenedor principal de Angular */
+app-root {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Componente Home */
+app-home {
+  display: block;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* =====================================
+   VARIABLES DE COLOR
+===================================== */
+
 :root {
   --primary-color: #605DC8;
   --secondary-color: #8B89E6;
@@ -6,10 +50,15 @@
   --shadow-color: #E8E8E8;
 }
 
+/* =====================================
+   BOTONES
+===================================== */
+
 button.primary {
   padding: 10px;
   border: solid 1px var(--primary-color);
   background: var(--primary-color);
   color: white;
   border-radius: 8px;
+  cursor: pointer;
 }

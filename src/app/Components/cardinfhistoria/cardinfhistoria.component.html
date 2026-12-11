@@ -1,17 +1,22 @@
-<article  class="historia-card">
-    
+<article class="historia-card">
+
+  <div class="historia-imagen">
     <img
-        [src]="imagen()"
-        [alt]="titulo()"
-        >
-    
-    <div class="historia-info">
-         <h2>{{ titulo() }}</h2>
-        <p>{{  texto() }}</p>
-    
-        
-    </div>
+      [src]="imagen()"
+      [alt]="titulo()"
+    >
+  </div>
 
+  <div class="historia-info">
 
+    <h2 class="historia-titulo">
+      {{ tituloPartes().antes }}<span>{{ tituloPartes().destacada }}</span>{{ tituloPartes().despues }}
+    </h2>
+    <div class="lineadivisora"></div>
+    
+
+    <p>{{ texto() }}</p>
+
+  </div>
 
 </article>

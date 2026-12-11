@@ -11,7 +11,5 @@ export class CardmisiovisionComponent {
 
    titulo= input.required<string>();
   texto= input.required<string>();
-
- 
-
+  
 }

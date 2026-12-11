@@ -2,10 +2,15 @@ import { Component } from '@angular/core';
 import { CardComponent } from '../Components/card/card.component';
 import { Restaurante } from '../restaurante';
 import { PromoCardComponentComponent } from '../Components/promo-card-component/promo-card-component.component';
+import { HorarioComponent } from '../Components/horario/horario.component';
+import { LogoComponent } from '../Components/logo/logo.component';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [ CardComponent, PromoCardComponentComponent,],
+  imports: [  CardComponent,
+    PromoCardComponentComponent,
+    LogoComponent,
+    HorarioComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

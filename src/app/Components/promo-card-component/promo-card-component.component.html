@@ -1,18 +1,19 @@
+
 <article class="promo-card">
 
-  <img
-    [src]="imagen()"
-    [alt]="titulo()"
-  >
-
-  <div class="promo-info">
-
+  <!-- Título sobre franja roja -->
+  <div class="promo-titulo">
     <h2>{{ titulo() }}</h2>
+  </div>
+
+  <!-- Descripción y botón -->
+  <div class="promo-info">
 
     <p>{{ texto() }}</p>
 
     <button type="button">
-      {{ textoBoton() }}
+      <span>{{ textoBoton() }}</span>
+      <span class="flecha">›</span>
     </button>
 
   </div>

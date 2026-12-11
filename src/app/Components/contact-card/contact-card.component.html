@@ -1,3 +1,4 @@
+
 <article class="contact-card">
 
   @if (icono()) {
@@ -8,20 +9,22 @@
     >
   }
 
-  <h2>{{ titulo() }}</h2>
+  <div class="contact-info">
 
-  <p>{{ texto() }}</p>
+    <h2>{{ titulo() }}</h2>
 
-  @if (enlace()) {
+    <p>{{ texto() }}</p>
 
-    <a
-      [href]="enlace()"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {{ textoEnlace() }}
-    </a>
+    @if (enlace()) {
+      <a
+        [href]="enlace()"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ textoEnlace() }}
+      </a>
+    }
 
-  }
+  </div>
 
 </article>

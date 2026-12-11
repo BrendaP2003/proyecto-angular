@@ -1,0 +1,160 @@
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.horario-card {
+  width: 100%;
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  padding: 10px 25px;
+  border: 2px solid #222;
+  border-radius: 45px;
+  background: rgba(255, 255, 255, 0.85);
+  box-sizing: border-box;
+}
+
+.reloj {
+  width: 105px;
+  min-width: 105px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d71920;
+}
+
+.reloj-icono {
+  width: 80px;
+  height: 80px;
+}
+
+.separador {
+  width: 4px;
+  height: 90px;
+  background: #111;
+}
+
+.horario-info {
+  flex: 1;
+  text-align: center;
+}
+
+.horario-info h2 {
+  margin: 0 0 3px;
+  color: #080808;
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 800;
+}
+
+.horario-info h3 {
+  margin: 0;
+  color: #d71920;
+  font-size: clamp(17px, 1.7vw, 25px);
+  font-weight: 800;
+}
+
+.horario-info p {
+  margin: 3px 0 0;
+  color: #080808;
+  font-size: clamp(15px, 1.7vw, 25px);
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .horario-card {
+    min-height: 125px;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 25px;
+  }
+
+  .reloj {
+    width: 65px;
+    min-width: 65px;
+  }
+
+  .reloj-icono {
+    width: 65px;
+    height: 65px;
+  }
+
+  .separador {
+    height: 80px;
+    width: 2px;
+  }
+}
+/* Tablets */
+@media (min-width: 601px) and (max-width: 1000px) {
+
+  .horario-card {
+    min-height: 175px;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .reloj {
+    width: 85px;
+    min-width: 85px;
+  }
+
+  .reloj-icono {
+    width: 80px;
+    height: 80px;
+  }
+
+  .separador {
+    height: 105px;
+  }
+
+  .horario-info h2 {
+    font-size: 25px;
+  }
+
+  .horario-info h3 {
+    font-size: 27px;
+  }
+
+  .horario-info p {
+    font-size: 21px;
+  }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+
+  .horario-card {
+    min-height: 145px;
+    gap: 10px;
+    padding: 15px 10px;
+  }
+
+  .reloj {
+    width: 60px;
+    min-width: 60px;
+  }
+
+  .reloj-icono {
+    width: 55px;
+    height: 55px;
+  }
+
+  .separador {
+    height: 95px;
+  }
+
+  .horario-info h2 {
+    font-size: 19px;
+  }
+
+  .horario-info h3 {
+    font-size: 21px;
+  }
+
+  .horario-info p {
+    font-size: 17px;
+  }
+}

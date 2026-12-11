@@ -1,138 +1,114 @@
+
 .contact-card {
-  /* Ocupa todo el ancho disponible */
-  width: 100%;
-
-  /* Altura mínima de la tarjeta */
-  min-height: 250px;
-
-  /* Espacio interno entre el contenido y los bordes */
-  padding: 40px 30px;
-
-  /* Hace que el contenido se acomode usando Flexbox */
   display: flex;
-
-  /* Coloca los elementos uno debajo del otro */
-  flex-direction: column;
-
-  /* Centra los elementos horizontalmente */
   align-items: center;
+  gap: 20px;
 
-  /* Centra los elementos verticalmente */
-  justify-content: center;
+  width: 100%;
+  padding: 10px 0;
 
-  /* Centra el texto */
-  text-align: center;
-
-  /* Color de fondo de la tarjeta */
-  background-color: #ffffff;
-
-  /* Borde de la tarjeta */
-  border: 1px solid #eeeeee;
-
-  /* Redondea las esquinas */
-  border-radius: 12px;
-
-  /* Hace que los cambios visuales sean suaves */
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
-
-/* =====================================================
-   EFECTO AL PASAR EL MOUSE
-   ===================================================== */
-
-.contact-card:hover {
-
-  /* Mueve la tarjeta 5px hacia arriba */
-  transform: translateY(-5px);
-
-  /* Agrega una sombra alrededor de la tarjeta */
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-}
-
-
-/* =====================================================
-   ICONO
-   ===================================================== */
-
+/* Icono */
 .contact-icon {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
 
-  /* Ancho del icono */
-  width: 55px;
-
-  /* Alto del icono */
-  height: 55px;
-
-  /* Evita que la imagen se deforme */
   object-fit: contain;
-
-  /* Espacio debajo del icono */
-  margin-bottom: 20px;
 }
 
-
-/* =====================================================
-   TÍTULO
-   ===================================================== */
-
-.contact-card h2 {
-
-  /* Elimina el margen superior */
-  margin: 0 0 15px;
-
-  /* Tamaño de la letra */
-  font-size: 24px;
-
-  /* Grosor de la letra */
-  font-weight: 600;
+/* Contenedor del texto */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
 }
 
+/* Título */
+.contact-info h2 {
+  margin: 0;
 
-/* =====================================================
-   DESCRIPCIÓN
-   ===================================================== */
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 23px;
+  font-weight: bold;
+  color: #080808;
+}
 
-.contact-card p {
+/* Descripción */
+.contact-info p {
+  margin: 0;
 
-  /* Elimina el margen superior
-     y deja 20px abajo */
-  margin: 0 0 20px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  line-height: 1.4;
+  color: #171717;
+}
 
-  /* Evita que el texto sea demasiado ancho */
-  max-width: 300px;
+/* Enlace */
+.contact-info a {
+  margin-top: 5px;
 
-  /* Tamaño de la letra */
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: 16px;
-
-  /* Espacio entre cada línea */
-  line-height: 1.6;
-}
-
-
-/* =====================================================
-   ENLACE
-   ===================================================== */
-
-.contact-card a {
-
-  /* Quita la línea que normalmente aparece debajo */
+  font-weight: bold;
+  color: #b71920;
   text-decoration: none;
 
-  /* Hace que el texto del enlace sea más grueso */
-  font-weight: 600;
-
-  /* Hace suave el cambio al pasar el mouse */
-  transition: opacity 0.3s ease;
+  transition: color 0.3s ease;
 }
 
+.contact-info a:hover {
+  color: #850f15;
+  text-decoration: underline;
+}
 
-/* =====================================================
-   EFECTO DEL ENLACE AL PASAR EL MOUSE
-   ===================================================== */
+/* Tablet */
+@media (max-width: 768px) {
+  .contact-card {
+    gap: 18px;
+  }
 
+  .contact-icon {
+    width: 65px;
+    height: 65px;
+  }
 
-/* Cuando pasamos el mouse sobre la tarjeta */
-.contact-card:hover {
-  /* Agrega solamente una sombra */
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  .contact-info h2 {
+    font-size: 21px;
+  }
+
+  .contact-info p {
+    font-size: 16px;
+  }
+}
+
+/* Móvil */
+@media (max-width: 480px) {
+  .contact-card {
+    gap: 15px;
+  }
+
+  .contact-icon {
+    width: 58px;
+    height: 58px;
+  }
+
+  .contact-info h2 {
+    font-size: 19px;
+  }
+
+  .contact-info p {
+    font-size: 15px;
+  }
+
+  .contact-info a {
+    font-size: 14px;
+  }
 }

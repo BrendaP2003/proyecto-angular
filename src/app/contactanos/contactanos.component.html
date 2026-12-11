@@ -1,49 +1,75 @@
-<!-- <section class="franquicias">
-
-<app-promo-card-component
-  titulo="PROMOSION SUSHIS"
-  imagen='/access/Group1.svg' 
-  texto="Únete a nuestra historia de crecimiento. Conoce nuestros distintos modelos de franquicia, contáctanos y descubre el proyecto de inversión ideal para ti."
-  textoBoton="Conoce nuestras franquicias">
-</app-promo-card-component>
-
-</section> -->
-
 <section class="contacto">
 
-  <h2>Contáctanos</h2>
+  <!-- Encabezado -->
+  <div class="contacto-encabezado">
+    <h1>Contáctanos</h1>
+    <p>Estamos para servirte</p>
+  </div>
 
-  <div class="contacto-container">
+  <!-- Contenido principal -->
+  <div class="contacto-contenido">
 
-    <app-contact-card
-      titulo="WhatsApp"
-      texto="Contáctanos directamente por WhatsApp."
-      icono='/access/whatsap.svg' 
-      textoEnlace="Escríbenos">
-    </app-contact-card>
+    <!-- Columna izquierda -->
+    <div class="contenido-izquierdo">
 
-    <app-contact-card
-      titulo="Visítanos"
-      texto="Encuéntranos en nuestra sucursal."
-      icono="/access/facebook.svg"
-      enlace="#"
-      textoEnlace="Ver ubicación">
-    </app-contact-card>
+      <div class="contacto-informacion">
+
+        <app-contact-card
+          titulo="Teléfono"
+          texto="(971) 123 4567"
+          icono="/access/iconofacebook.png">
+        </app-contact-card>
+
+        <app-contact-card
+          titulo="WhatsApp"
+          texto="Contáctanos directamente"
+          icono="/access/iconoinstagram.png"
+          textoEnlace="Escríbenos">
+        </app-contact-card>
+
+        <app-contact-card
+          titulo="Ubicación"
+          texto="Av. Sushi #123, Tu Ciudad"
+          icono="/access/iconoubicacion.png"
+          textoEnlace="Ver ubicación">
+        </app-contact-card>
+        
+
+      </div>
+
+    </div>
+
+    <!-- Columna derecha -->
+    <div class="contenido-derecho">
+      <div class="contacto-formulario">
+        <app-contact-form
+            titulo="Envíanos un mensaje"
+            subtitulo="Será un gusto atenderte"
+
+            nombreLabel="Nombre"
+            nombrePlaceholder="Escribe tu nombre"
+
+            emailLabel="Dirección de email"
+            emailPlaceholder="Escribe tu correo"
+
+            telefonoLabel="Número de teléfono"
+            telefonoPlaceholder="Escribe tu teléfono"
+
+            mensajeLabel="Mensaje"
+            mensajePlaceholder="Escribe tu mensaje"
+
+            privacidadTexto="Acepto el aviso de privacidad."
+            botonTexto="Enviar mensaje">
+</app-contact-form>
+      </div>
+    </div>
 
   </div>
 
-</section>
-
-
-<section class="formulario-contacto">
-
-  <h2>Contáctanos por correo</h2>
-
-  <p>
-    O si lo prefieres, contáctanos por correo.
-  </p>
-
-  <app-contact-form></app-contact-form>
+  <!-- Imagen decorativa -->
+  <img
+    class="contacto-platillo"
+    src="/access/platillosinfondo.png"
+    alt="Platillo de sushi">
 
 </section>
-

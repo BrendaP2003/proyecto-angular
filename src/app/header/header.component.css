@@ -1,145 +1,189 @@
-/* ============================= */
-/* HEADER */
-/* ============================= */
-
+:host {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
 .brand-name {
+  width: 100%;
+  height: 82px;
+  background: #050505;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  padding: 0 55px;
+  margin: 0;
+  box-sizing: border-box;
 
-  padding: 15px 30px;
-
-  background-color: rgb(0, 0, 0);
-
-  box-shadow: 0 2px 8px rgba(110, 2, 251, 0.2);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+.header-buscador {
+  position: absolute;
+  right: 60px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
 }
 
+/* Logo a la izquierda */
+.header-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
 
-/* Contenedor de la marca */
+.header-logo img {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+}
+
+/* Contenedor del menú */
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 15px;
+  position: absolute;
+  left: 30%;
+  transform: translateX(-50%);
+  width: auto;
 }
 
-
-/* Logo */
-.brand-logo {
-  width: 40px;
-  height: 40px;
-}
-
-
-/* ============================= */
-/* NAVEGACIÓN */
-/* ============================= */
-
+/* Navegación centrada */
 nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
+  gap: 55px;
+  height: 82px;
 }
-
-
-/* ============================= */
-/* ENLACES PRINCIPALES */
-/* ============================= */
-
-nav > a,
-.menu-dropdown > a {
+nav a {
+  height: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
-
+  gap: 15px;
+  color: white;
   text-decoration: none;
-
-  color: #ffffff;
-
-  font-weight: bold;
+  font-size: 19px;
+  font-weight: 600;
+  position: relative;
+  white-space: nowrap;
+  transition: color 0.3s ease;
 }
 
-
-/* Hover de los enlaces principales */
-nav > a:hover,
-.menu-dropdown > a:hover {
-  color: #605DC8;
+/* Efecto al pasar el cursor */
+nav a:hover {
+  color: #ff3333;
 }
 
+.brand-logo {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+}
 
-/* ============================= */
-/* MENÚ DESPLEGABLE */
-/* ============================= */
+/* Indicador de página activa */
+nav > a.router-link-active::after,
+.menu-dropdown > a.router-link-active::after {
+  content: "";
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #e00000;
+  border-radius: 3px;
+}
 
-/*
-   Este es el contenedor de
-   "Menú + Sushi + Comida China"
-*/
+/* Menú desplegable */
 .menu-dropdown {
+  height: 100%;
   position: relative;
 }
 
-
-/*
-   Submenú
-
-   Inicialmente está oculto.
-*/
-.menu-dropdown .submenu {
-  display: none;
-
-  position: absolute;
-
-  top: 100%;
-  left: 0;
-
-  width: 180px;
-
-  padding: 8px 0;
-
-  background-color: #ffffff;
-
-  border-radius: 8px;
-
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.20);
-
-  z-index: 9999;
+.menu-dropdown > a {
+  display: flex;
+  align-items: center;
+  height: 100%;
 }
 
+.submenu {
+  display: none;
+  position: absolute;
+  top: 82px;
+  left: 0;
+  min-width: 190px;
+  background: #050505;
+  border-top: 3px solid #e00000;
+  z-index: 100;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+}
 
-/*
-   Cuando pasamos el mouse
-   sobre "Menú", mostramos
-   el submenú.
-*/
+.submenu a {
+  display: block;
+  height: auto;
+  padding: 15px;
+  font-size: 16px;
+  transition: background 0.3s ease;
+}
+
+.submenu a:hover {
+  background: #d90000;
+  color: white;
+}
+
+/* Mostrar submenú */
 .menu-dropdown:hover .submenu {
   display: block;
 }
 
+/* Adaptación para celulares */
+@media (max-width: 768px) {
+  .brand-name {
+    height: 70px;
+    padding: 0 8px;
+  }
 
-/* ============================= */
-/* OPCIONES DEL SUBMENÚ */
-/* ============================= */
+  nav {
+    height: 70px;
+    justify-content: space-around;
+    gap: 5px;
+  }
 
-.menu-dropdown .submenu a {
-  display: block;
+  nav a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    font-size: 11px;
+  }
 
-  width: 100%;
+  .brand-logo {
+    width: 25px;
+    height: 25px;
+  }
 
-  padding: 12px 18px;
+  .menu-dropdown {
+    height: 70px;
+  }
 
-  box-sizing: border-box;
+  .menu-dropdown > a {
+    flex-direction: column;
+    justify-content: center;
+  }
 
-  color: #222222;
+  .submenu {
+    top: 70px;
+    min-width: 150px;
+  }
 
-  text-decoration: none;
+  .submenu a {
+    padding: 12px;
+    font-size: 13px;
+  }
 
-  white-space: nowrap;
-}
-
-
-/* Hover de Sushi y Comida China */
-.menu-dropdown .submenu a:hover {
-  background-color: #f2f2f2;
-
-  color: #605DC8;
+  nav > a.router-link-active::after,
+  .menu-dropdown > a.router-link-active::after {
+    bottom: 2px;
+    height: 3px;
+  }
 }

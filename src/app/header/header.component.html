@@ -1,70 +1,46 @@
-
 <header class="brand-name">
 
+  <div class="header-logo">
+    <img src="/access/iconotrasparente1.1.png" alt="Logosushi" />
+  </div>
   <div class="brand">
-
     <nav>
-
       @for (item of menu; track item.ruta) {
-
         @if (item.nombre === 'Menú') {
-
-          <!-- Menú principal con opciones -->
           <div class="menu-dropdown">
+            <a
+              [routerLink]="item.ruta"
+              routerLinkActive="router-link-active"
+              [routerLinkActiveOptions]="{ exact: false }">
 
-            <a [routerLink]="item.ruta">
+             
+                
 
-              <img
-                class="brand-logo"
-                [src]="item.icono"
-                [alt]="item.nombre"
-              />
-
-              <span>
-                {{ item.nombre }}
-              </span>
-
+              <span>{{ item.nombre }}</span>
             </a>
 
-
-            <!-- Opciones que aparecen debajo de Menú -->
             <div class="submenu">
-
-              <a routerLink="/menu/sushi">
-                Sushi
-              </a>
-
-              <a routerLink="/menu/comida-china">
-                Comida China
-              </a>
-
+              <a routerLink="/menu/sushi">Sushi</a>
+              <a routerLink="/menu/comida-china">Comida China</a>
             </div>
-
           </div>
-
         } @else {
+          <a
+            [routerLink]="item.ruta"
+            routerLinkActive="router-link-active"
+            [routerLinkActiveOptions]="{ exact: true }">
 
-          <!-- Los demás elementos del Header -->
-          <a [routerLink]="item.ruta">
+          
+              
 
-            <img
-              class="brand-logo"
-              [src]="item.icono"
-              [alt]="item.nombre"
-            />
-
-            <span>
-              {{ item.nombre }}
-            </span>
-
+            <span>{{ item.nombre }}</span>
           </a>
-
         }
-
       }
-
     </nav>
-
   </div>
 
+   <div class="header-buscador">
+    <app-buscador></app-buscador>
+  </div>
 </header>

@@ -1,45 +1,63 @@
+
 <form class="contact-form">
 
+  <!-- Encabezado del formulario -->
+  <div class="formulario-encabezado">
+
+    <h2>{{ titulo() }}</h2>
+    <p>{{ subtitulo() }}</p>
+
+  </div>
+
+  <!-- Nombre -->
   <div class="form-group">
-    <label for="nombre">Nombre</label>
+    <label for="nombre">{{ nombreLabel() }}</label>
+
     <input
       type="text"
       id="nombre"
       name="nombre"
-      placeholder="Escribe tu nombre"
+      [placeholder]="nombrePlaceholder()"
     >
   </div>
 
+  <!-- Email -->
   <div class="form-group">
-    <label for="email">Dirección de email</label>
+    <label for="email">{{ emailLabel() }}</label>
+
     <input
       type="email"
       id="email"
       name="email"
-      placeholder="Escribe tu correo"
+      [placeholder]="emailPlaceholder()"
     >
   </div>
 
+  <!-- Teléfono -->
   <div class="form-group">
-    <label for="telefono">Número de teléfono</label>
+    <label for="telefono">{{ telefonoLabel() }}</label>
+
     <input
       type="tel"
       id="telefono"
       name="telefono"
-      placeholder="Escribe tu teléfono"
+      [placeholder]="telefonoPlaceholder()"
     >
   </div>
 
-  <div class="form-group">
-    <label for="mensaje">Mensaje</label>
+  <!-- Mensaje -->
+  <div class="form-group form-group-mensaje">
+    <label for="mensaje">{{ mensajeLabel() }}</label>
+
     <textarea
       id="mensaje"
       name="mensaje"
-      rows="6"
-      placeholder="Escribe tu mensaje"
+      rows="5"
+      [placeholder]="mensajePlaceholder()"
     ></textarea>
   </div>
 
+  <!-- Privacidad -->
   <div class="form-privacy">
     <input
       type="checkbox"
@@ -48,12 +66,14 @@
     >
 
     <label for="privacidad">
-      Acepto el aviso de privacidad.
+      {{ privacidadTexto() }}
     </label>
   </div>
 
-  <button type="submit">
-    Enviar mensaje
+  <!-- Botón -->
+  <button type="submit" class="btn-enviar">
+    <span>{{ botonTexto() }}</span>
+    <span class="flecha">›</span>
   </button>
 
 </form>
